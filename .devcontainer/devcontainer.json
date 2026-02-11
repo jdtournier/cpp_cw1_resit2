@@ -1,0 +1,49 @@
+{
+  "build": {
+    "dockerfile": "./Dockerfile",
+    "context": "."
+  },
+
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "vscode",
+      "userUid": "1000",
+      "userGid": "1000",
+      "upgradePackages": "true"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "settings": { 
+        "terminal.integrated.enableImages": true,
+        "files.exclude": "**/.*",
+        "git.autoRepositoryDetection": false,
+        "extensions.ignoreRecommendations": true,
+        "workbench.remoteIndicator.showExtensionRecommendations": false,
+        "workbench.secondarySideBar.defaultVisibility": "hidden",
+        "window.menuBarVisibility": "classic",
+        "chat.disableAIFeatures": true,
+        "editor.inlineSuggest.enabled": false,
+        "extensions.allowed": {
+          "ms-vscode.cpptools": true,
+          "github.codespaces": true,
+          "github.github-vscode-theme": true,
+          "GitHub.copilot": false,
+          "GitHub.copilot-chat": false
+        },
+        "github.copilot.enable": {
+          "*": false
+        }
+      },
+      "extensions": ["ms-vscode.cpptools"]
+    }
+  },
+
+  "remoteEnv": {
+    "WHITEBG": "1",
+    "PROJECT_FOLDER": "${containerWorkspaceFolder}"
+  },
+
+  "remoteUser": "vscode"
+}
